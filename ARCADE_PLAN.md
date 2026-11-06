@@ -14,41 +14,44 @@ example game does not count. A third game is optional bonus. If you pitch a
 game of your own design, list it in the slot it would fill and write "assigned
 by instructor" for its difficulty.)
 
-- Game 1: (name) — difficulty:
-- Game 2: (name) — difficulty:
-- Game 3 (optional bonus): (name) — difficulty:
+- Game 1: (Hangman) — difficulty medium:
+- Game 2: (Wordle-style word
+game) — difficulty medium:
+- Game 3 (optional bonus): (Black jack) — difficulty assigned
+by instructor:
 
 Write each Game section so another student could implement the game without
 asking you a question.
 
-## Game 1: (name)
+## Game 1: (Hangman)
 
-- Rules, in a few sentences:
-- What one turn looks like:
-- How it ends (win, lose, or out of turns):
-- How a score is earned (the formula or rule, and why higher is better):
+- Rules, in a few sentences: you goal is to guess the hidden word by asking if it has a certain Letter, but if the word does not have that letter the hangman starts being built and, you only have 6 tries to guess the word in time.
+- What one turn looks like: you ask the program if it has a certain letter, and it will either say yes and show where that character is in the word or, it will say no and start building the hangman
+- How it ends (win, lose, or out of turns): you win if you guess the word before you run out of turns, you lose if you run out of turns and don't guess the hangman
+- How a score is earned (the formula or rule, and why higher is better): score is earned when you guess a word
+- Game settings (the fixed numbers or choices that define the game, such as 
+  grid size, number of guesses, word length, or question count): the wordbank, how many tries you have
+
+## Game 2: (Wordle-style word
+game)
+
+- Rules, in a few sentences: your goal is to guess the hidden five-letter word by inputting different five-letter words in six tries, after you inout a five-letter word the program will tell you which letters are in the right spot, which letters in the word but in the wrong spot and letters that aren't in the word
+- What one turn looks like: you input in a five-letter word and then the program tells you which letters are in the right spot, which letters are in the word but in the wrong spot and letters that aren't in the word
+- How it ends (win, lose, or out of turns): you win the game if you guess the correct word in six or fewer tries, you lose if you don't guess the word in six tries
+- How a score is earned (the formula or rule, and why higher is better): you get a score after you guess the correct word
 - Game settings (the fixed numbers or choices that define the game, such as
-  grid size, number of guesses, word length, or question count):
+  grid size, number of guesses, word length, or question count): the word bank, the amount of tries, word length
 
-## Game 2: (name)
-
-- Rules, in a few sentences:
-- What one turn looks like:
-- How it ends (win, lose, or out of turns):
-- How a score is earned (the formula or rule, and why higher is better):
-- Game settings (the fixed numbers or choices that define the game, such as
-  grid size, number of guesses, word length, or question count):
-
-## Game 3: (name, optional bonus)
+## Game 3: (Black jack)
 
 (Delete this section if you are not doing a bonus game.)
 
-- Rules, in a few sentences:
-- What one turn looks like:
-- How it ends (win, lose, or out of turns):
-- How a score is earned (the formula or rule, and why higher is better):
+- Rules, in a few sentences: you have to get higher number of card value then the dealer without going over 21, this game is played with a standard deck of playing cards without jokers, jacks, queens and kings are worth 10 and ace is either 1 or 11 depending on the situation. You are dealt 2 cards and the dealer is dealt 2 cards as well but one of his cards is face down, you are then asked whether you want to hit which means be dealt another card or stand with the cards you have, you can hit as many times as you want but if you get above 21 then you lose, then you can choose to stand. Then the dealer reveals his face down card and starts dealing cards to himself until he gets 17 or above. Then you and the dealer compare numbers the player with the highest number that isn't above 21 wins.
+- What one turn looks like: you get dealt 2 cards and are asked to hit or stand, after your turn the dealer goes and does his turn and then you compare numbers
+- How it ends (win, lose, or out of turns): you win if your number is bigger than the dealer, you lose if the dealers number is bigger than yours
+- How a score is earned (the formula or rule, and why higher is better): you get a score after you win a round
 - Game settings (the fixed numbers or choices that define the game, such as
-  grid size, number of guesses, word length, or question count):
+  grid size, number of guesses, word length, or question count):the deck of cards, 2 cards dealt to each player
 
 ## Scoreboard fields
 
@@ -57,7 +60,7 @@ and the JSON shape. In the default layout, the module name identifies the
 game. If you keep the default layout, say so.)
 
 ## My own game (optional)
-
+  I want to do the game black jack, I think it will be a fun challenge to code, it currently is in game 3, it fits the contract cause only one round is played each time
 (Pitch a game of your own design if you want to replace a list pick or serve
 as your bonus game. Give its name, which slot it fills, and why it fits the
 contract. Put its full rules, turn, ending, scoring, and game settings in the
