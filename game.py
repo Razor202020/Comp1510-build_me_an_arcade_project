@@ -23,9 +23,9 @@ In-memory scoreboard format:
 
 from games import load_game
 
-# TODO: from scoreboard import load_scoreboard, save_scoreboard
+from scoreboard import load_scoreboard, save_scoreboard
 
-GAMES = ("example_game",)
+GAMES = ("example_game", "wordle")
 
 
 def game_title(module_name):
@@ -108,7 +108,7 @@ def show_scoreboard(scoreboard):
                   f"with {best['score']}")
 
 
-def play_game(scoreboard, player_name, module_name):
+def play_game(scoreboard, player_name, module_name: str):
     """Play one game and record its score in memory.
 
     :param scoreboard: the scoreboard dictionary
@@ -123,7 +123,7 @@ def play_game(scoreboard, player_name, module_name):
         return
     score = game.play(player_name)
     record_score(scoreboard, player_name, module_name, score)
-    # TODO: save scoreboard to scoreboard.json here.
+    save_scoreboard(scoreboard, "scoreboard.json")
     print(f"Score recorded: {score}")
 
 
@@ -134,7 +134,7 @@ def main():
     while not player_name:
         player_name = input("Please enter a name: ").strip()
 
-    # TODO: load scoreboard.json here. Start fresh if it is missing,
+    load_scoreboard("scoreboard.json")
     # malformed, or not in the expected shape.
     scoreboard = {}
     while True:
@@ -150,7 +150,7 @@ def main():
             if module_name is None:
                 print("Please choose a number from the menu.")
             else:
-                play_game(scoreboard, player_name, module_name)
+                play_game(scoreboard, player_name, str(module_name))
 
 
 if __name__ == "__main__":
