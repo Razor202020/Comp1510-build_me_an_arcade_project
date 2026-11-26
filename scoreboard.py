@@ -20,8 +20,8 @@ def load_scoreboard(filename):
     try:
         with open(filename, encoding="utf-8") as file:
             scoreboard = json.load(file)
-    except FileNotFoundError:
-        return []
+    except FileNotFoundError, json.JSONDecodeError:
+        return {}
     return scoreboard
 
 

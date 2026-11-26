@@ -134,9 +134,9 @@ def main():
     while not player_name:
         player_name = input("Please enter a name: ").strip()
 
-    load_scoreboard("scoreboard.json")
+    # load_scoreboard("scoreboard.json")
     # malformed, or not in the expected shape.
-    scoreboard = {}
+    scoreboard = load_scoreboard("scoreboard.json")
     while True:
         show_menu()
         choice = input("Choose: ").strip()

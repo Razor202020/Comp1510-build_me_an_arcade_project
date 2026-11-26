@@ -1,39 +1,28 @@
 
 """wordle"""
 import random
-
+import json
 MAX_TRIES = 6
 
 
 def load_words(path) -> list:
     """to do"""
     data = []
-    with open(path, encoding="utf-8") as file:
-        for line in file:
-            data.append(line)
+    try:
+        with open(path, encoding="utf-8") as file:
+            for line in file:
+                data.append(line.strip())
+    except FileNotFoundError, json.JSONDecodeError:
+        return []
     return data
 
 
-def make_word(word_list) -> list:
+def make_word(word) -> list:
     """to do"""
-    word = word_list[random.randint(0, len(word_list))]
     word = [index for index in word]
     if len(word) > 5:
         word.remove(word[-1])
     return word
-
-
-def guess_word() -> list:
-    """to do"""
-    while True:
-        guess = input("guess a five letter word: ")
-        guess = guess.strip().lower()
-        if len(guess) != 5:
-            print("please enter a five letter word")
-        else:
-            break
-    guess = [letter for letter in guess]
-    return guess
 
 
 def word_check(secret_word, guess) -> list:
@@ -63,14 +52,19 @@ def word_check(secret_word, guess) -> list:
 
 def play(player_name):
     """to do"""
-    # word_list = load_words("word_list.txt")
-    # secret_word = make_word(word_list)
+    word_list = load_words("word_list.txt")
+    secret_word = make_word(word_list[random.randint(0, len(word_list))])
     score = -50
-    secret_word = ["l", "o", "o", "p", "s"]
     print("this is the secret word:", secret_word)
     for tries in range(MAX_TRIES):
         print(f"{player_name} you have {tries + 1} Tries out of {MAX_TRIES}")
-        guess = guess_word()
+        while True:
+            guess = input("guess a five letter word: ")
+            if len(guess) != 5 and guess.strip().lower() not in word_list:
+                print("please enter a valid five letter word")
+            else:
+                break
+        guess = make_word(guess.strip().lower())
         print(word_check(secret_word, guess))
         if guess == secret_word:
             print(f"Guessed word in {tries + 1} tries out of {MAX_TRIES}")
@@ -82,11 +76,3 @@ def play(player_name):
                 score = 25
             return score
     return score
-
-
-# def main():
-#     """to do"""
-#     play()
-
-# if __name__ == "__main__":
-#     main()

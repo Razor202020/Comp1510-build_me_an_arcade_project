@@ -35,10 +35,10 @@ asking you a question.
 ## Game 2: (Wordle-style word
 game)
 
-- Rules, in a few sentences: your goal is to guess the hidden five-letter word by inputting different five-letter words in six tries, after you inout a five-letter word the program will tell you which letters are in the right spot, which letters in the word but in the wrong spot and letters that aren't in the word
+- Rules, in a few sentences: your goal is to guess the hidden five-letter word by inputting different five-letter words in six tries, after you inout a five-letter word the program will tell you which letters are in the right spot with the letter (G), which letters in the word but in the wrong spot with the letter (Y) and letters that aren't in the word with the letter (R)
 - What one turn looks like: you input in a five-letter word and then the program tells you which letters are in the right spot, which letters are in the word but in the wrong spot and letters that aren't in the word
 - How it ends (win, lose, or out of turns): you win the game if you guess the correct word in six or fewer tries, you lose if you don't guess the word in six tries
-- How a score is earned (the formula or rule, and why higher is better): score is earned after you guess the correct word, if you guess the word on the first try you get 100 points, if you guess the word in 2-3 gueses you get 50 points, if you guess the word in 4-6 words you get 25 points, if you run out of gueses you lose the game and lose 50 points
+- How a score is earned (the formula or rule, and why higher is better): score is earned after you guess the correct word, if you guess the word on the first try you get 100 points, if you guess the word in 2-3 guesses you get 50 points, if you guess the word in 4-6 words you get 25 points, if you run out of guesses you lose the game and lose 50 points
 - Game settings (the fixed numbers or choices that define the game, such as
   grid size, number of guesses, word length, or question count): the word bank, the amount of tries, word length
 
