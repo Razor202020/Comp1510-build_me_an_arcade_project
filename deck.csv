@@ -1,8 +1,8 @@
 name,suit,value
-"Ace","Diamonds",1
-"Ace","Clubs",1
-"Ace","Hearts",1
-"Ace","Spades",1
+"Ace","Diamonds",11
+"Ace","Clubs",11
+"Ace","Hearts",11
+"Ace","Spades",11
 "Two","Diamonds",2
 "Two","Clubs",2
 "Two","Hearts",2
