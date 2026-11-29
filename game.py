@@ -25,7 +25,7 @@ from games import load_game
 
 from scoreboard import load_scoreboard, save_scoreboard
 
-GAMES = ("example_game", "wordle")
+GAMES = ("example_game", "wordle", "blackjack")
 
 
 def game_title(module_name):
