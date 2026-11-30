@@ -4,7 +4,7 @@ Use this template to draft your plan, then commit your plan and upload it as one
 
 ## Game 1: (Hangman)
 
-- Rules, in a few sentences: you goal is to guess the hidden word by asking if it has a certain Letter, but if the word does not have that letter the hangman starts being built and, you only have 5 tries to guess the word in time.
+- Rules, in a few sentences: your goal is to guess the hidden word by asking if it has a certain Letter, but if the word does not have that letter the hangman starts being built and, you only have 5 tries to guess the word in time.
 - What one turn looks like: you ask the program if it has a certain letter, and it will either say yes and show where that character is in the word or, it will say no and start building the hangman
 - How it ends (win, lose, or out of turns): you win if you guess the word before you run out of turns, you lose if you run out of turns and don't guess the hangman
 - How a score is earned (the formula or rule, and why higher is better): score is earned when you guess the correct word, you're score is calculated by multiplying your remaining turns by 20 
