@@ -8,18 +8,18 @@ from blackjack import parse_row, load_deck, stand, hand_value
 
 
 def test_parse_row():
-    """test parse row ordinary case"""
+    """test parse row ordinary case and returning that row"""
     assert parse_row({"name": "Ace", "suit": "Diamonds", "value": "11"}) == {"name": "Ace", "suit": "Diamonds",
                                                                              "value": 11}
 
 
 def test_parse_row_edge():
-    """test a parse row edge case"""
+    """test a parse row edge case and returning the correct error message"""
     assert parse_row({"name": "Ace", "suit": "Diamonds", "value": "brian"}) == "incorrect value"
 
 
 def test_load_deck():
-    """testing how we load the deck"""
+    """testing how we load the deck and returning that deck"""
     assert load_deck("deck.csv") == [{'name': 'Ace', 'suit': 'Diamonds', 'value': 11},
                                      {'name': 'Ace', 'suit': 'Clubs', 'value': 11},
                                      {'name': 'Ace', 'suit': 'Hearts', 'value': 11},
@@ -75,24 +75,24 @@ def test_load_deck():
 
 
 def test_stand_player_wins():
-    """testing stand to see if the player can win"""
+    """testing stand to see if the player can win and returning the correct score"""
     assert stand([{'name': 'King', 'suit': 'Spades', 'value': 10}],
                  [{'name': 'Seven', 'suit': 'Diamonds', 'value': 7}], 18, 100, 20) == 120
 
 
 def test_stand_player_lose():
-    """tests to see if the player can lose"""
+    """tests to see if the player can lose and returning the correct score"""
     assert stand([{'name': 'King', 'suit': 'Spades', 'value': 10}],
                  [{'name': 'Seven', 'suit': 'Diamonds', 'value': 7}], 16, 100, 20) == 80
 
 
 def test_hand_value():
-    """test to see if we can calculate a regular hands value"""
+    """test to see if we can calculate a regular hands value and returning the correct value"""
     assert hand_value([{'name': 'King', 'suit': 'Spades', 'value': 10},
                        {'name': 'Queen', 'suit': 'Spades', 'value': 10}]) == 20
 
 
 def test_hand_value_ace():
-    """tests to see if we can calculate aces"""
+    """tests to see if we can calculate aces and returning the correct value"""
     assert hand_value([{'name': 'Ace', 'suit': 'Diamonds', 'value': 11},
                        {'name': 'Ace', 'suit': 'Clubs', 'value': 11}]) == 12

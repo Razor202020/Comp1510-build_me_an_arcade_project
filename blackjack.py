@@ -5,7 +5,7 @@ import random
 
 def parse_row(row):
     """
-    takes the numbered values in a line and turn them into integers
+    takes the numbered values in a line and turn them into integers and then returns it
 
     :param row: a row from the deck.csv
     :return: the fixed row with proper values as a dict with lists
@@ -22,7 +22,7 @@ def parse_row(row):
 
 def load_deck(path) -> list[dict]:
     """
-    Loads deck.csv as a list of records which are the cards
+    Loads deck.csv as a list of records which are the cards and returns the deck
 
     :param path: the file I want to go through
     :return: a list of records which are the cards
@@ -39,7 +39,7 @@ def load_deck(path) -> list[dict]:
 
 def deal_card(deck: list) -> dict:
     """
-    Deals a card to any player
+    Returns a card from the deck
 
     :param deck: the deck of cars we are drawing from
     :return: a card from the deck
@@ -51,7 +51,7 @@ def deal_card(deck: list) -> dict:
 
 def stand(dealers_hand, deck, hand_count, chips, bet) -> int:
     """
-    The dealers turn and checks to see who won the round
+    The dealers turn and checks to see who won the round and returns chips
 
     :param dealers_hand: The dealers hand of cards
     :param deck: the deck of cards we are using to draw from
@@ -83,7 +83,7 @@ def stand(dealers_hand, deck, hand_count, chips, bet) -> int:
 
 def hand_value(hand: list[dict]) -> int:
     """
-    calculates the cards in hand combined value
+    calculates the cards in hand combined value and returns that hand value
 
     :param hand: the hand of cards we are calculating
     :return: an integer of the combined value of the hand of cards
@@ -98,7 +98,7 @@ def hand_value(hand: list[dict]) -> int:
 
 def hit_or_stand(players_hand, deck, chips, bet, dealers_hand):
     """
-    Asks the player whether to hit or stand
+    Asks the player whether to hit or stand and returns chips
 
     :param players_hand: the players hand of cards
     :param deck: the deck of cards we're using to play the game
@@ -126,7 +126,7 @@ def hit_or_stand(players_hand, deck, chips, bet, dealers_hand):
 
 def one_round(chips, player_name):
     """
-    One round of black jack
+    Does One round of black jack and returns the chips
 
     :param chips: the amount of chips the player has
     :param player_name: the players name

@@ -39,9 +39,16 @@ score and who set it:
 
 ```json
 {
-  "example_game": [
-    {"player": "Sam", "score": 40},
-    {"player": "Ada", "score": 30}
+  "wordle": [
+    {
+      "player": "jordan",
+      "score": 50
+    },
+    {
+      "player": "jordan",
+      "score": 100
+    }
   ]
 }
+    
 ```

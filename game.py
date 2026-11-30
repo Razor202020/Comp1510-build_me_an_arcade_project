@@ -5,7 +5,7 @@ play(player_name), records the returned score in memory, and shows each
 game's top score.
 
 It does not save scores yet. Loading and saving scoreboard.json, and
-detecting a file in the wrong shape, are yours to add. The TODO comments
+detecting a file in the wrong shape, are yours to add. The
 mark both places. scoreboard.py has stubs for the file handling; games.py
 supplies load_game.
 
@@ -24,8 +24,7 @@ In-memory scoreboard format:
 from games import load_game
 
 from scoreboard import load_scoreboard, save_scoreboard
-
-GAMES = ("example_game", "wordle", "blackjack")
+GAMES = ("example_game", "wordle", "blackjack", "hangman")
 
 
 def game_title(module_name):
@@ -89,7 +88,7 @@ def best_record(records):
     for record in records[1:]:
         if record["score"] > best["score"]:
             best = record
-    return best
+    return dict(best)
 
 
 def show_scoreboard(scoreboard):

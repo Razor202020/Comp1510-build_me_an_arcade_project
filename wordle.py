@@ -6,7 +6,7 @@ MAX_TRIES = 6
 
 def load_words(path) -> list:
     """
-    Loads the word.txt file to the word_list
+    Loads the word.txt file to the word_list and returns that list
 
     :param path: the text file that we are turning into a list(file)
     :precondition: have a valid file to go through
@@ -25,7 +25,7 @@ def load_words(path) -> list:
 
 def make_word(word) -> list:
     """
-    Makes a word into a list of its characters
+    Makes a word into a list of its characters and returns that word
 
     :param word: the word you want to turn into a list of its characters(as a string)
     :precondition: the word you are giving this function is exactly five letters
@@ -40,7 +40,7 @@ def make_word(word) -> list:
 
 def word_check(secret_word, guess) -> list:
     """
-    Checks if the letters are in the right positions
+    Checks if the letters are in the right positions and returns the results of these checks in an array
 
     :param secret_word: the secret word that the player doesn't know(as a string)
     :param guess: the players guess to what the word is(as a string)
