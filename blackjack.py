@@ -74,6 +74,10 @@ def stand(dealers_hand, deck, hand_count, chips, bet) -> int:
         print("You beat the dealer")
         print(f"Your combined hand value: {hand_count} > dealers combined hand value: {dealer_count}")
         print(f"You win {bet} Chips ")
+    elif hand_count == dealer_count:
+        print(f"There was a tie: {hand_count}")
+        print("no chips are awarded and no chips are lost")
+        return chips
     else:
         print(f"dealers combined hand value: {dealer_count} > Your combined hand value: {hand_count}")
         print(f"You lost {bet} Chips")
